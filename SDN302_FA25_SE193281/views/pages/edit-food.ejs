@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Update Food</title>
+
+<!-- Tailwind CSS + DaisyUI -->
+<link
+    href="https://cdn.jsdelivr.net/npm/daisyui@5"
+    rel="stylesheet"
+    type="text/css"
+/>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+
+</head>
+
+<body class="min-h-screen bg-base-200">
+
+
+<div class="container mx-auto px-4 py-8">
+
+    <!-- Header -->
+    <div class="mb-6">
+        <h2 class="text-3xl font-bold">
+            Update Food
+        </h2>
+
+        <p class="text-base-content/60 mt-1">
+            Update information for <%= food.foodName %>
+        </p>
+    </div>
+
+
+    <!-- Form Card -->
+    <div class="card bg-base-100 shadow-xl max-w-2xl mx-auto">
+
+        <div class="card-body">
+
+            <form
+                action="/page/foods/<%= food._id %>"
+                method="POST"
+            >
+
+                <!-- Food Name -->
+                <div class="form-control mb-5">
+
+                    <label class="label">
+                        <span class="label-text font-semibold">
+                            Food Name
+                        </span>
+                    </label>
+
+                    <input
+                        type="text"
+                        name="foodName"
+                        class="input input-bordered w-full"
+                        pattern="[a-zA-Z\s]+"
+                        value="<%= food.foodName %>"
+                        required
+                    />
+
+                </div>
+
+
+                <!-- Description -->
+                <div class="form-control mb-5">
+
+                    <label class="label">
+                        <span class="label-text font-semibold">
+                            Description
+                        </span>
+                    </label>
+
+                    <textarea
+                        name="foodDescription"
+                        class="textarea textarea-bordered w-full"
+                        rows="4"
+                        required
+                    ><%= food.foodDescription %></textarea>
+
+                </div>
+
+
+                <!-- Image URL -->
+                <div class="form-control mb-5">
+
+                    <label class="label">
+                        <span class="label-text font-semibold">
+                            Image URL
+                        </span>
+                    </label>
+
+                    <input
+                        type="url"
+                        name="imageUrl"
+                        class="input input-bordered w-full"
+                        value="<%= food.imageUrl %>"
+                        required
+                    />
+
+                </div>
+
+
+                <!-- Calories -->
+                <div class="form-control mb-5">
+
+                    <label class="label">
+                        <span class="label-text font-semibold">
+                            Calories
+                        </span>
+                    </label>
+
+                    <input
+                        type="number"
+                        name="calories"
+                        class="input input-bordered w-full"
+                        min="700"
+                        max="1500"
+                        value="<%= food.calories %>"
+                        required
+                    />
+
+                    <label class="label">
+                        <span class="label-text-alt">
+                            Must be between 700 and 1500 calories
+                        </span>
+                    </label>
+
+                </div>
+
+
+                <!-- Rating -->
+                <div class="form-control mb-5">
+
+                    <label class="label">
+                        <span class="label-text font-semibold">
+                            Rating
+                        </span>
+                    </label>
+
+                    <input
+                        type="number"
+                        name="rating"
+                        class="input input-bordered w-full"
+                        min="1"
+                        max="5"
+                        value="<%= food.rating %>"
+                        required
+                    />
+
+                    <label class="label">
+                        <span class="label-text-alt">
+                            Rating must be between 1 and 5
+                        </span>
+                    </label>
+
+                </div>
+
+
+                <!-- Nation -->
+                <div class="form-control mb-5">
+
+                    <label class="label">
+                        <span class="label-text font-semibold">
+                            Nation
+                        </span>
+                    </label>
+
+                    <select
+                        name="nation"
+                        class="select select-bordered w-full"
+                        required
+                    >
+
+                        <option value="">
+                            Select Nation...
+                        </option>
+
+                        <% nations.forEach(n => { %>
+
+                            <option
+                                value="<%= n._id %>"
+                                <%= (
+                                    n._id.toString() ==
+                                    (food.nation._id || food.nation).toString()
+                                ) ? 'selected' : '' %>
+                            >
+                                <%= n.nationName %>
+                            </option>
+
+                        <% }) %>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Vegetarian -->
+                <div class="form-control mb-8">
+
+                    <label class="label cursor-pointer justify-start gap-4">
+
+                        <!-- Real value sent to backend -->
+                        <input
+                            type="hidden"
+                            name="isVegetarian"
+                            id="realVegValue"
+                            value="<%= food.isVegetarian ? 'true' : 'false' %>"
+                        />
+
+                        <!-- UI checkbox -->
+                        <input
+                            type="checkbox"
+                            id="vegSwitch"
+                            class="toggle toggle-success"
+                            <%= food.isVegetarian ? 'checked' : '' %>
+                            onchange="
+                                document.getElementById('realVegValue').value =
+                                this.checked ? 'true' : 'false'
+                            "
+                        />
+
+                        <span class="label-text font-semibold">
+                            Vegetarian
+                        </span>
+
+                    </label>
+
+                </div>
+
+
+                <!-- Buttons -->
+                <div class="flex flex-col sm:flex-row gap-3">
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary flex-1"
+                    >
+                        Update Food
+                    </button>
+
+                    <a
+                        href="/page/foods"
+                        class="btn btn-ghost sm:flex-1"
+                    >
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+```
+
+</body>
+</html>

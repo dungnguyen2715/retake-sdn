@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title><%= title %></title>
+
+    <!-- DaisyUI -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body>
+
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="text-center">Login</h3>
+                </div>
+
+                <div class="card-body">
+
+                    <% if (error) { %>
+                        <div class="alert alert-error" role="alert">
+                            <%= error %>
+                        </div>
+                    <% } %>
+
+                    <% if (success) { %>
+                        <div class="alert alert-success" role="alert">
+                            <%= success %>
+                        </div>
+                    <% } %>
+
+                    <form action="/auth/login" method="POST">
+
+                        <div class="mb-3">
+                            <label for="name">Name</label>
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                class="input input-bordered w-full"
+                                required
+                            >
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="key">Key</label>
+                            <input
+                                type="password"
+                                id="key"
+                                name="key"
+                                class="input input-bordered w-full"
+                                required
+                            >
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-full">
+                            Login
+                        </button>
+
+                    </form>
+
+                    <div class="text-center mt-3">
+                        <p>
+                            Don't have an account?
+                            <a href="/auth/register">Register here</a>
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
